@@ -1,0 +1,35 @@
+[project]
+name = "retouch-workbench-backend"
+version = "3.0.0"
+description = "RetouchWorkbench - Local AI Photo Culling, Lightroom-Grade Auto-Retouch & Self-Learning Workbench"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+    "numpy>=1.26.4,<2.0",
+    "opencv-python-headless>=4.10.0,<4.12",
+    "Pillow>=10.4.0",
+    "piexif>=1.1.3",
+    "rawpy>=0.23.0",
+    "scikit-learn>=1.5.2",
+    "scipy>=1.14.0",
+    "onnxruntime-directml>=1.19.2",
+    "httpx>=0.27.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
